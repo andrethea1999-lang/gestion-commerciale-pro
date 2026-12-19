@@ -1,9 +1,0 @@
-{
-  "name": "GESTION COMMERCIALE PRO",
-  "short_name": "GCP",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f5f8f3",
-  "theme_color": "#183d29",
-  "description": "Gestion commerciale pour tous types de commerces"
-}
