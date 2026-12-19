@@ -1,4 +1,4 @@
-const CACHE_NAME='gcp-shell-v3-0';
+const CACHE_NAME='gcp-shell-v3-1';
 const SHELL=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
 const SUPABASE_MODULE='https://esm.sh/@supabase/supabase-js@2?bundle';
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await cache.addAll(SHELL);try{const r=await fetch(SUPABASE_MODULE,{mode:'cors'});if(r.ok)await cache.put(SUPABASE_MODULE,r)}catch{};}).then(()=>self.skipWaiting())));
