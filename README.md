@@ -1,13 +1,18 @@
-# Gestion Commerciale Pro
+# GESTION COMMERCIALE PRO
 
-## Choix validés
-- Tous types de commerces et entreprises
-- Devise initiale : GNF
-- Devis, factures, reçus, bons de commande et bons de livraison
-- Comptes employés individuels avec rôles et permissions
-- Application PWA offline-first
+Application de gestion commerciale pour tous types de commerces et entreprises. Devise de départ : GNF. Documents prévus : devis, factures, reçus, bons de commande et bons de livraison. Gestion des employés par rôles et permissions.
 
-## Prototype initial
-Cette archive fournit une interface de départ, IndexedDB, quelques fiches locales, paramètres de l'entreprise et cache PWA. Les ventes complètes, achats transactionnels, paiements, créances/dettes, authentification, synchronisation multi-appareils et sécurité serveur restent à développer. Ne pas utiliser en production.
+## Première base de l'application
+- Interface web responsive
+- Première maquette des modules produits, clients, fournisseurs et paramètres entreprise
+- Stockage local de démonstration dans le navigateur
+- Premiers fichiers PWA et cache hors connexion
 
-Pour tester, servir le dossier avec un serveur local (par exemple VS Code + Live Server), car le Service Worker ne fonctionne pas depuis une ouverture file://.
+## Important
+Cette archive est un **point de départ**, pas encore un logiciel de production. Les ventes, achats, crédits, paiements, factures imprimables, comptes employés, sécurité Supabase et synchronisation multi-appareils restent à développer et tester. Les données de cette maquette restent sur l'appareil et ne sont pas encore synchronisées.
+
+## Démarrage
+Ouvrir `index.html` dans un navigateur pour prévisualiser l'interface. Pour tester le service worker/PWA, servir le dossier via un serveur local ou HTTPS.
+
+## Technologies prévues
+HTML, CSS, JavaScript, IndexedDB (à intégrer), Service Worker, Supabase et Cloudflare Pages.

@@ -1,1 +1,92 @@
-<!doctype html><n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b35"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Gestion Commerciale Pro</title></head><body><aside><h2>GESTION COMMERCIALE <b>PRO</b></h2><nav id="nav"></nav><small>Devise : GNF · Mode local</small></aside><main><header><button id="menu">☰</button><h1 id="title">Tableau de bord</h1><span id="status">Mode hors connexion prêt</span></header><section id="view"></section><footer>Prototype initial — ne pas utiliser en production pour la comptabilité réelle.</footer></main><dialog id="dlg"><form id="form" method="dialog"><h2 id="dlgtitle"></h2><div id="fields"></div><p><button value="cancel">Annuler</button><button id="save" value="default">Enregistrer</button></p></form></dialog><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d29">
+  <title>GESTION COMMERCIALE PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">GCP <span>GESTION COMMERCIALE PRO</span></div>
+    <nav>
+      <a class="active" href="#dashboard">Tableau de bord</a>
+      <a href="#produits">Produits & stocks</a>
+      <a href="#clients">Clients & crédits</a>
+      <a href="#fournisseurs">Fournisseurs & dettes</a>
+      <a href="#ventes">Ventes</a>
+      <a href="#achats">Achats</a>
+      <a href="#paiements">Paiements</a>
+      <a href="#finances">Finances</a>
+      <a href="#employes">Employés</a>
+      <a href="#parametres">Paramètres</a>
+    </nav>
+    <small id="connection-state">Initialisation du mode hors connexion…</small>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow">ESPACE DE GESTION</p><h1 id="company-title">Mon entreprise</h1></div>
+      <span class="currency">GNF</span>
+    </header>
+    <section id="dashboard" class="welcome">
+      <h2>Tableau de bord</h2>
+      <p>Gérez votre activité depuis un seul espace.</p>
+      <div class="cards">
+        <article><span>Produits enregistrés</span><strong id="product-count">0</strong></article>
+        <article><span>Clients enregistrés</span><strong id="customer-count">0</strong></article>
+        <article><span>Fournisseurs</span><strong id="supplier-count">0</strong></article>
+        <article><span>Opérations locales</span><strong id="pending-count">0</strong></article>
+      </div>
+    </section>
+    <section id="produits" class="panel">
+      <h2>Produits et stocks</h2>
+      <form id="product-form" class="form-row">
+        <input name="name" placeholder="Nom du produit" required>
+        <input name="quantity" type="number" min="0" placeholder="Quantité" required>
+        <input name="price" type="number" min="0" placeholder="Prix de vente (GNF)" required>
+        <button>Ajouter le produit</button>
+      </form>
+      <div id="product-list" class="list"></div>
+    </section>
+    <section id="clients" class="panel">
+      <h2>Clients et crédits</h2>
+      <form id="customer-form" class="form-row">
+        <input name="name" placeholder="Nom du client" required>
+        <input name="phone" placeholder="Téléphone">
+        <button>Ajouter le client</button>
+      </form>
+      <div id="customer-list" class="list"></div>
+    </section>
+    <section id="fournisseurs" class="panel">
+      <h2>Fournisseurs et dettes</h2>
+      <form id="supplier-form" class="form-row">
+        <input name="name" placeholder="Nom du fournisseur" required>
+        <input name="phone" placeholder="Téléphone">
+        <button>Ajouter le fournisseur</button>
+      </form>
+      <div id="supplier-list" class="list"></div>
+    </section>
+    <section id="ventes" class="panel"><h2>Ventes</h2><p>Le module de vente complet sera ajouté dans les prochaines étapes.</p></section>
+    <section id="achats" class="panel"><h2>Achats</h2><p>Le module d'achats et de suivi des dettes fournisseurs sera ajouté dans les prochaines étapes.</p></section>
+    <section id="paiements" class="panel"><h2>Paiements</h2><p>Les moyens de paiement seront configurables : espèces, Orange Money, MTN MoMo, banque, chèque et autres.</p></section>
+    <section id="finances" class="panel"><h2>Finances</h2><p>Suivi des recettes, dépenses, créances, dettes et résultats.</p></section>
+    <section id="employes" class="panel"><h2>Employés et rôles</h2><p>Les comptes et autorisations par rôle seront connectés à l'authentification sécurisée.</p></section>
+    <section id="parametres" class="panel">
+      <h2>Paramètres de l'entreprise</h2>
+      <form id="settings-form" class="settings-form">
+        <label>Nom de l'entreprise<input name="company" placeholder="Nom de votre entreprise"></label>
+        <label>Téléphone<input name="phone" placeholder="+224 …"></label>
+        <label>E-mail<input name="email" type="email" placeholder="contact@entreprise.com"></label>
+        <label>Adresse du siège<input name="address" placeholder="Ville, quartier, adresse"></label>
+        <label>Logo de l'entreprise<input name="logo" type="file" accept="image/*"></label>
+        <button>Enregistrer les paramètres</button>
+      </form>
+      <p class="note">Cette première version est une base de démarrage locale. La connexion multi-employés et la synchronisation sécurisée Supabase seront configurées dans les prochaines étapes.</p>
+    </section>
+    <footer>GESTION COMMERCIALE PRO · Devise principale : GNF</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
