@@ -1,0 +1,6 @@
+const CACHE_NAME='gcp-shell-v3-0';
+const SHELL=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
+const SUPABASE_MODULE='https://esm.sh/@supabase/supabase-js@2?bundle';
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await cache.addAll(SHELL);try{const r=await fetch(SUPABASE_MODULE,{mode:'cors'});if(r.ok)await cache.put(SUPABASE_MODULE,r)}catch{};}).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET')return;if(url.href===SUPABASE_MODULE){event.respondWith(caches.open(CACHE_NAME).then(async cache=>{const cached=await cache.match(req);try{const fresh=await fetch(req);if(fresh.ok)cache.put(req,fresh.clone());return fresh}catch(e){if(cached)return cached;throw e}}));return}if(url.origin!==self.location.origin)return;event.respondWith(fetch(req).then(response=>{if(response.ok)caches.open(CACHE_NAME).then(c=>c.put(req,response.clone()));return response}).catch(()=>caches.match(req).then(cached=>cached||caches.match('./index.html'))));});
