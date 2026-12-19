@@ -1,25 +1,13 @@
-# GESTION COMMERCIALE PRO
+# Gestion Commerciale Pro
 
-Logiciel complet de gestion commerciale pour tous les types de commerces et entreprises.
+## Choix validés
+- Tous types de commerces et entreprises
+- Devise initiale : GNF
+- Devis, factures, reçus, bons de commande et bons de livraison
+- Comptes employés individuels avec rôles et permissions
+- Application PWA offline-first
 
-## Fonctionnalités
+## Prototype initial
+Cette archive fournit une interface de départ, IndexedDB, quelques fiches locales, paramètres de l'entreprise et cache PWA. Les ventes complètes, achats transactionnels, paiements, créances/dettes, authentification, synchronisation multi-appareils et sécurité serveur restent à développer. Ne pas utiliser en production.
 
-- Gestion des ventes et achats
-- Gestion des clients et fournisseurs
-- Suivi des crédits clients
-- Suivi des dettes fournisseurs
-- Gestion des paiements et de la trésorerie
-- Gestion des produits et stocks
-- Factures, devis, reçus et bons de livraison
-- Gestion des employés et permissions
-- Comptabilité et rapports financiers
-- Personnalisation des factures avec logo
-- Paramètres de l'entreprise
-- Fonctionnement hors connexion
-- Synchronisation automatique
-
-## Devise principale
-Franc guinéen (GNF)
-
-## Technologies
-HTML, CSS, JavaScript, IndexedDB, Supabase et Cloudflare Pages.
+Pour tester, servir le dossier avec un serveur local (par exemple VS Code + Live Server), car le Service Worker ne fonctionne pas depuis une ouverture file://.
