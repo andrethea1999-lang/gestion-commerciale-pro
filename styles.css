@@ -74,3 +74,40 @@ th,td{padding:12px 10px}
   .year-filter{gap:10px}
 }
 @media(max-width:380px){.balance-cards{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.topbar select{max-width:150px}}
+
+/* Documents commerciaux imprimables — version 6 */
+.print-document{color:#18251c;background:#fff;padding:5mm 2mm;max-width:190mm;margin:0 auto;font-size:11pt}
+.print-doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:2px solid #246b45}
+.print-doc-head .document-company{flex:1;align-items:flex-start}
+.print-doc-head .document-company h2{font-size:19pt;color:#183d29;margin:0 0 6px}
+.print-doc-head .document-company p{margin:3px 0;font-size:9.5pt;color:#526156}
+.print-doc-reference{text-align:right;min-width:190px}
+.print-doc-reference h1{font-size:19pt;letter-spacing:.04em;color:#246b45;margin:0 0 10px}
+.print-doc-reference p{font-size:10pt;margin:5px 0}
+.print-party{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;padding:13px 15px;background:#f5f8f3;border:1px solid #dce6dc;border-radius:8px}
+.print-party small{font-size:8pt;font-weight:800;letter-spacing:.08em;color:#647568}
+.print-party p{font-size:10pt;line-height:1.6;margin:6px 0 0}
+.print-section-title{font-size:10pt;letter-spacing:.07em;margin:22px 0 9px;color:#183d29}
+.print-lines{width:100%;border-collapse:collapse;font-size:10pt}
+.print-lines th{background:#eaf1e9!important;color:#183d29!important;border:1px solid #cbd8cb!important;padding:9px!important}
+.print-lines td{border:1px solid #d8e0d7!important;padding:9px!important;white-space:normal!important}
+.print-lines .num{text-align:right;white-space:nowrap!important}
+.print-totals{width:min(340px,100%);margin:16px 0 0 auto}
+.print-totals div{display:flex;justify-content:space-between;padding:6px 9px;border-bottom:1px solid #e1e7e0;font-size:10pt}
+.print-totals .print-grand{font-size:13pt;font-weight:800;color:#183d29;border-top:2px solid #246b45;border-bottom:0;margin-top:5px;padding-top:10px}
+.print-notes{margin-top:20px;padding:12px;border:1px solid #dce6dc;border-radius:7px;font-size:10pt}
+.print-notes p{margin:5px 0 0;white-space:pre-wrap}
+.print-signatures{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:55px;page-break-inside:avoid}
+.print-signatures div{min-height:75px;border-top:1px solid #58645b;padding-top:8px;text-align:center;font-size:9pt}
+.print-signatures span{display:block;margin-top:8px;color:#68776c;font-size:8pt}
+.print-doc-footer{margin-top:28px;border-top:1px solid #dce4dc;padding-top:10px;text-align:center;font-size:8.5pt;color:#657267}
+@media(max-width:600px){.print-doc-head{flex-direction:column}.print-doc-reference{text-align:left}.print-party{grid-template-columns:1fr}.print-signatures{gap:16px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ dialog[open]{padding:0!important}
+ dialog[open] .print-document{max-width:none;padding:0!important;margin:0!important}
+ dialog[open] .print-doc-head{break-inside:avoid}
+ dialog[open] .print-party,.print-signatures,.print-totals{break-inside:avoid}
+ dialog[open] .print-lines{font-size:9.5pt!important}
+ dialog[open] .print-lines th,dialog[open] .print-lines td{padding:7px!important}
+}
