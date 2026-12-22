@@ -208,3 +208,6 @@ th,td{padding:12px 10px}
 
 /* Sécurité d'affichage : les écrans marqués hidden ne doivent jamais être affichés par une règle responsive. */
 [hidden], .hidden { display: none !important; }
+
+/* Version 10: universal panel search and date filters */
+.panel-searchbar{margin:10px 0 14px}.panel-searchbar .search{width:100%;max-width:460px}.history-date-filter{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}.history-date-filter label{display:flex;align-items:center;gap:8px}.history-date-filter input{min-width:145px}.table-wrap tr[hidden]{display:none!important}@media(max-width:600px){.history-date-filter{display:grid;grid-template-columns:1fr 1fr}.history-date-filter label{display:block}.history-date-filter input{width:100%;min-width:0}}
