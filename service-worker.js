@@ -1,7 +1,7 @@
 /* Service worker GCP v5.1
    Cache du shell uniquement : aucune Response.clone() au runtime.
 */
-const CACHE_NAME = 'gcp-v7-mobile-shell';
+const CACHE_NAME = 'gcp-v9-complete-history-shell';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
