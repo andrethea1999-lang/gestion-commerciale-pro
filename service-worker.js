@@ -1,8 +1,8 @@
 /* Service worker GCP v5.1
    Cache du shell uniquement : aucune Response.clone() au runtime.
 */
-const CACHE_NAME = 'gcp-v10-0-stable-login-shell';
-const SHELL = ['./', './index.html', './styles.css?v=10.0', './app.js?v=10.0', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'gcp-v10-1-session-persistence';
+const SHELL = ['./', './index.html', './styles.css?v=10.1', './app.js?v=10.1', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
