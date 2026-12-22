@@ -1,8 +1,8 @@
 /* Service worker GCP v5.1
    Cache du shell uniquement : aucune Response.clone() au runtime.
 */
-const CACHE_NAME = 'gcp-v10-2-nonblocking-startup';
-const SHELL = ['./', './index.html', './styles.css?v=10.2', './app.js?v=10.2', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'gcp-v10-3-company-delete-feedback-nonblocking-startup';
+const SHELL = ['./', './index.html', './styles.css?v=10.3', './app.js?v=10.3', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
