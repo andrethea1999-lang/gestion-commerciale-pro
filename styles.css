@@ -213,3 +213,11 @@ th,td{padding:12px 10px}
 .table-search{display:block;width:min(100%,360px);margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
 .table-wrap tr[hidden]{display:none!important}
 @media(max-width:850px){.history-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.history-filters label{display:grid;grid-template-columns:48px minmax(0,1fr);width:100%}.table-search{width:100%;max-width:none}}
+
+/* CORRECTION 9.1 — priorité à l'état masqué de l'application.
+   Le layout mobile définissait display:block!important et pouvait donc
+   réafficher #app même lorsque la page de connexion était active. */
+#app.hidden,
+#auth-screen.hidden {
+  display: none !important;
+}
