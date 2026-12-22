@@ -204,3 +204,11 @@ th,td{padding:12px 10px}
   .table-wrap td:before{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
+
+/* Version 9 : filtres des historiques */
+.history-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0 16px;padding:12px;border:1px solid var(--border,#e3e9e3);border-radius:12px;background:var(--surface,#fff)}
+.history-filters>input{flex:1 1 220px;min-width:160px}
+.history-filters label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;color:var(--muted,#68756c)}
+.history-filters input{min-height:42px;padding:9px 11px;border:1px solid var(--border,#dce5dc);border-radius:8px;background:#fff;color:inherit}
+.history-filters tr[hidden]{display:none!important}
+@media(max-width:600px){.history-filters{align-items:stretch;flex-direction:column}.history-filters label,.history-filters>input{width:100%;box-sizing:border-box}}
