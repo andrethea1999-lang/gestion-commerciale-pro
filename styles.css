@@ -230,3 +230,73 @@ th,td{padding:12px 10px}
  #report-output .print-report tfoot th { background:#f7f9f6!important; padding:11px 8px!important; border:0!important; border-top:1px solid #e2e9e0!important; border-bottom:1px solid #e2e9e0!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
  #report-output .print-report .print-row-count { margin-top:5px!important; }
 }
+
+/* V10.7 — Les rapports imprimés doivent toujours conserver le vrai tableau horizontal,
+   même lorsque l'impression est lancée depuis un téléphone (annule la vue mobile en cartes). */
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  #report-output .print-report .table-wrap { display:block !important; width:100% !important; overflow:visible !important; }
+  #report-output .print-report table { display:table !important; width:100% !important; min-width:0 !important; table-layout:auto !important; border-collapse:collapse !important; }
+  #report-output .print-report thead { display:table-header-group !important; }
+  #report-output .print-report tbody { display:table-row-group !important; width:auto !important; }
+  #report-output .print-report tfoot { display:table-footer-group !important; }
+  #report-output .print-report tr { display:table-row !important; width:auto !important; min-width:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; break-inside:avoid !important; }
+  #report-output .print-report th,
+  #report-output .print-report td { display:table-cell !important; width:auto !important; min-width:0 !important; padding:9px 10px !important; border:0 !important; border-bottom:1px solid #e7ece6 !important; text-align:left !important; vertical-align:middle !important; white-space:normal !important; overflow:visible !important; text-overflow:clip !important; color:#203329 !important; font-size:10pt !important; }
+  #report-output .print-report th::before,
+  #report-output .print-report td::before { content:none !important; display:none !important; }
+  #report-output .print-report thead th { background:#f7f9f6 !important; color:#607166 !important; font-weight:700 !important; border-bottom:1px solid #e2e9e0 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  #report-output .print-report tfoot th { background:#f7f9f6 !important; color:#52665a !important; font-weight:800 !important; border-top:1px solid #e2e9e0 !important; border-bottom:1px solid #e2e9e0 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  #report-output .print-report tfoot th:last-child { text-align:right !important; white-space:nowrap !important; }
+}
+
+
+/* V10.8 — Mise en page tabulaire horizontale pour TOUS les états imprimables.
+   Neutralise les transformations mobiles en cartes, y compris stock, ventes, achats,
+   dépenses, dettes, bilan annuel et tableaux des documents ouverts en dialogue. */
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  html, body { width:100% !important; min-width:0 !important; background:#fff !important; }
+  #report-output, #report-output *, dialog[open], dialog[open] * { box-sizing:border-box !important; }
+  #report-output, dialog[open] { width:100% !important; max-width:none !important; overflow:visible !important; }
+  #report-output .table-wrap, dialog[open] .table-wrap, .print-report .table-wrap {
+    display:block !important; width:100% !important; max-width:none !important; overflow:visible !important;
+  }
+  #report-output table, dialog[open] table, .print-report table {
+    display:table !important; width:100% !important; min-width:0 !important; max-width:100% !important;
+    table-layout:auto !important; border-collapse:collapse !important; border-spacing:0 !important;
+  }
+  #report-output thead, dialog[open] thead, .print-report thead { display:table-header-group !important; }
+  #report-output tbody, dialog[open] tbody, .print-report tbody { display:table-row-group !important; }
+  #report-output tfoot, dialog[open] tfoot, .print-report tfoot { display:table-footer-group !important; }
+  #report-output tr, dialog[open] tr, .print-report tr {
+    display:table-row !important; width:auto !important; min-width:0 !important; max-width:none !important;
+    height:auto !important; margin:0 !important; padding:0 !important; border:0 !important;
+    border-radius:0 !important; box-shadow:none !important; transform:none !important;
+    break-inside:avoid !important; page-break-inside:avoid !important;
+  }
+  #report-output th, #report-output td, dialog[open] th, dialog[open] td, .print-report th, .print-report td {
+    display:table-cell !important; position:static !important; float:none !important;
+    width:auto !important; min-width:0 !important; max-width:none !important; height:auto !important;
+    margin:0 !important; padding:8px 9px !important; border:0 !important;
+    border-bottom:1px solid #e2e9e0 !important; border-radius:0 !important;
+    text-align:left !important; vertical-align:middle !important; white-space:normal !important;
+    overflow:visible !important; text-overflow:clip !important; box-shadow:none !important;
+    color:#203329 !important; font-size:9.5pt !important;
+  }
+  #report-output th::before, #report-output td::before,
+  dialog[open] th::before, dialog[open] td::before,
+  .print-report th::before, .print-report td::before { content:none !important; display:none !important; }
+  #report-output thead th, dialog[open] thead th, .print-report thead th {
+    background:#f7f9f6 !important; color:#607166 !important; font-weight:700 !important;
+    border-bottom:1px solid #e2e9e0 !important; print-color-adjust:exact !important; -webkit-print-color-adjust:exact !important;
+  }
+  #report-output tfoot th, dialog[open] tfoot th, .print-report tfoot th {
+    background:#f7f9f6 !important; color:#52665a !important; font-weight:800 !important;
+    border-top:1px solid #e2e9e0 !important; border-bottom:1px solid #e2e9e0 !important;
+    print-color-adjust:exact !important; -webkit-print-color-adjust:exact !important;
+  }
+  #report-output tfoot th:last-child, dialog[open] tfoot th:last-child, .print-report tfoot th:last-child {
+    text-align:right !important; white-space:nowrap !important;
+  }
+}
