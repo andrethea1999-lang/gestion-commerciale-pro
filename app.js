@@ -169,7 +169,7 @@ function buildReport(){
  }
  if(kind==='stock'){
   title='État des produits en stock';cols=['Produit','Quantité','Prix vente (GNF)','Total (GNF)'];keys=['a','b','c','d'];
-  for(const p of products()){let q=p.is_service?0:stockOf(p.id),line=q*num(p.sale_price);rows.push({a:p.name,b:p.is_service?'Service':`${q} ${p.unit||''}`.trim(),c:money(p.sale_price),d:money(line),_amount:line});}sum=rows.reduce((a,x)=>a+x._amount,0);
+  for(const p of products()){let q=p.is_service?0:stockOf(p.id),line=q*num(p.sale_price);rows.push({a:p.name,b:p.is_service?'Service':q,c:money(p.sale_price),d:money(line),_amount:line});}sum=rows.reduce((a,x)=>a+x._amount,0);
  }else if(kind==='customer-debt'){
   title='Dettes des clients';rows=cache.customers.map(c=>({a:c.name,b:c.phone||'—',c:num(c.opening_balance)+cache.sales.filter(s=>s.customer_id===c.id).reduce((n,s)=>n+Math.max(0,num(s.total)-num(s.amount_paid)),0)})).filter(x=>x.c>0);sum=rows.reduce((a,x)=>a+x.c,0);rows=rows.map(x=>({...x,c:money(x.c)}));cols=['Client','Téléphone','Solde dû (GNF)'];keys=['a','b','c'];
  }else if(kind==='supplier-debt'){
@@ -177,17 +177,18 @@ function buildReport(){
  }else if(kind.endsWith('-purchases')){
   let list=forYear(cache.purchases,'purchase_date',year).filter(x=>inRange(x.purchase_date));title=kind==='daily-purchases'?'Achats journaliers':kind==='monthly-purchases'?'Achats mensuels':'Achats annuels';cols=['Date','Produit','Quantité','Prix unitaire achat (GNF)','Total (GNF)'];keys=['a','b','c','d','e'];
   for(const purchase of list){let items=(cache.purchase_items||[]).filter(i=>i.purchase_id===purchase.id);if(items.length){for(const item of items){let product=cache.products.find(p=>p.id===item.product_id),q=num(item.quantity),price=num(item.unit_cost),line=num(item.line_total??q*price);rows.push({a:date(purchase.purchase_date),b:item.description||product?.name||'Article',c:q,d:money(price),e:money(line),_amount:line});}}else{let total=num(purchase.total);rows.push({a:date(purchase.purchase_date),b:'Détail des articles indisponible',c:'—',d:'—',e:money(total),_amount:total});}}
-  sum=list.reduce((a,x)=>a+num(x.total),0);
+  sum=rows.reduce((a,x)=>a+num(x._amount),0);
  }else if(kind.endsWith('-expenses')){
   let list=forYear(cache.expenses,'expense_date',year).filter(x=>inRange(x.expense_date));title=kind==='daily-expenses'?'Dépenses journalières':kind==='monthly-expenses'?'Dépenses mensuelles':'Dépenses annuelles';cols=['Libellé','Montant (GNF)'];keys=['a','b'];for(const x of list)rows.push({a:x.title||'—',b:money(x.amount),_amount:num(x.amount)});sum=list.reduce((a,x)=>a+num(x.amount),0);
  }else{
   let list=forYear(cache.sales,'sale_date',year).filter(s=>inRange(s.sale_date));title=kind==='daily'?'Ventes journalières':kind==='monthly'?'Ventes mensuelles':'Ventes annuelles';cols=['Date','Produit','Quantité','Prix vente (GNF)','Total (GNF)'];keys=['a','b','c','d','e'];
   for(const sale of list){let items=(cache.sale_items||[]).filter(i=>i.sale_id===sale.id);if(items.length){for(const item of items){let product=cache.products.find(p=>p.id===item.product_id),q=num(item.quantity),price=num(item.unit_price),line=num(item.line_total??q*price);rows.push({a:date(sale.sale_date),b:item.description||product?.name||'Article',c:q,d:money(price),e:money(line),_amount:line});}}else{let total=num(sale.total);rows.push({a:date(sale.sale_date),b:'Détail des articles indisponible',c:'—',d:'—',e:money(total),_amount:total});}}
-  sum=list.reduce((a,s)=>a+num(s.total),0);
+  sum=rows.reduce((a,x)=>a+num(x._amount),0);
  }
+ if(kind.endsWith('-expenses'))sum=rows.reduce((a,x)=>a+num(x._amount),0);
  let logo=company.logo_url?`<img class="document-company-logo" src="${esc(company.logo_url)}" alt="Logo">`:'';
  let tableHtml=`<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k]??'')}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}">Aucune donnée enregistrée pour cette période.</td></tr>`}</tbody><tfoot><tr><th colspan="${Math.max(1,cols.length-1)}">SOMME DES TOTAUX</th><th>${money(sum)}</th></tr></tfoot></table></div>`;
- $('#report-output').innerHTML=`<section class="print-report"><div class="document-company">${logo}<div><h2>${esc(company.name)}</h2><p>${esc(company.legal_name||'')} · ${esc(company.phone||'')} · ${esc(company.address||'')} ${esc(company.city||'')}</p></div></div><h2>${title} — ${year}</h2><p>Période : ${from||year+'-01-01'} — ${to||year+'-12-31'}</p>${tableHtml}<p><b>Nombre de lignes :</b> ${rows.length}</p><p>${esc(company.footer_text||'')}</p></section>`;
+ $('#report-output').innerHTML=`<section class="print-report"><div class="document-company">${logo}<div><h2>${esc(company.name)}</h2><p>${esc(company.legal_name||'')} · ${esc(company.phone||'')} · ${esc(company.address||'')} ${esc(company.city||'')}</p></div></div><h2>${title} — ${year}</h2><p>Période : ${from||year+'-01-01'} — ${to||year+'-12-31'}</p>${tableHtml}<p class="print-row-count"><b>Nombre de lignes :</b> ${rows.length}</p><p>${esc(company.footer_text||'')}</p></section>`;
 }
 function fillCompanyForm(){let f=$('#page-content #company-form');if(!f)return;for(let [k,v] of Object.entries(company||{})){if(f.elements[k])f.elements[k].value=v??''}}
 function fillDynamicSelects(){let d=$('#payment-document');if(d){let mode=$('#payment-form')?.elements.direction?.value||'encaissement',want=({encaissement:'sale',decaissement:'purchase',refund_client:'refund_client',refund_supplier:'refund_supplier',opening_client:'opening_client',opening_supplier:'opening_supplier'})[mode];[...d.options].forEach(o=>o.hidden=o.dataset.kind!==want);let first=[...d.options].find(o=>o.dataset.kind===want);if(first)d.value=first.value}let s=$('#return-source');if(s){let type=$('#page-content #return-form')?.elements.return_type?.value||'client';s.querySelectorAll('option').forEach(o=>o.hidden=o.dataset.kind!==type)} }

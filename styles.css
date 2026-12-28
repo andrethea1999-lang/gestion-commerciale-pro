@@ -211,3 +211,22 @@ th,td{padding:12px 10px}
 
 /* Version 10: universal panel search and date filters */
 .panel-searchbar{margin:10px 0 14px}.panel-searchbar .search{width:100%;max-width:460px}.history-date-filter{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}.history-date-filter label{display:flex;align-items:center;gap:8px}.history-date-filter input{min-width:145px}.table-wrap tr[hidden]{display:none!important}@media(max-width:600px){.history-date-filter{display:grid;grid-template-columns:1fr 1fr}.history-date-filter label{display:block}.history-date-filter input{width:100%;min-width:0}}
+
+
+/* Présentation homogène des rapports imprimés, selon le modèle fourni. */
+#print-report, #report-output .print-report { color:#203329; }
+#report-output .print-report .table-wrap { overflow:visible; }
+#report-output .print-report table { width:100%; border-collapse:collapse; table-layout:auto; font-size:13px; }
+#report-output .print-report thead th { background:#f7f9f6; color:#607166; font-weight:700; text-align:left; padding:11px 10px; border-bottom:1px solid #e2e9e0; white-space:normal; }
+#report-output .print-report tbody td { padding:13px 10px; border-bottom:1px solid #e7ece6; color:#203329; vertical-align:middle; white-space:normal; }
+#report-output .print-report tbody tr { break-inside:avoid; }
+#report-output .print-report tfoot th { padding:13px 10px; background:#f7f9f6; color:#52665a; font-weight:800; border-top:1px solid #e2e9e0; border-bottom:1px solid #e2e9e0; }
+#report-output .print-report tfoot th:last-child { text-align:right; white-space:nowrap; }
+#report-output .print-report .print-row-count { margin-top:5px; font-weight:700; color:#203329; }
+@media print {
+ #report-output .print-report table { font-size:10pt!important; }
+ #report-output .print-report thead th { background:#f7f9f6!important; color:#607166!important; padding:9px 8px!important; border:0!important; border-bottom:1px solid #e2e9e0!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+ #report-output .print-report tbody td { padding:11px 8px!important; border:0!important; border-bottom:1px solid #e7ece6!important; color:#203329!important; }
+ #report-output .print-report tfoot th { background:#f7f9f6!important; padding:11px 8px!important; border:0!important; border-top:1px solid #e2e9e0!important; border-bottom:1px solid #e2e9e0!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+ #report-output .print-report .print-row-count { margin-top:5px!important; }
+}
